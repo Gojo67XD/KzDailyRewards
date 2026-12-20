@@ -2,6 +2,7 @@ package com.kzdailyrewards;
 
 import com.kzdailyrewards.commands.DailyAdminCommand;
 import com.kzdailyrewards.commands.DailyCommand;
+import com.kzdailyrewards.config.ConfigUpdater;
 import com.kzdailyrewards.daily.PlayerActivityListener;
 import com.kzdailyrewards.daily.PlayerSessionTracker;
 import com.kzdailyrewards.integration.BMCGuildsHook;
@@ -31,7 +32,7 @@ public final class KzDailyRewardsPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        saveDefaultConfig();
+        ConfigUpdater.updateMainConfig(this);
 
         store = new DailyRewardsStore(this);
         if (!store.load()) {

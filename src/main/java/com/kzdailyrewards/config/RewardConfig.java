@@ -44,9 +44,7 @@ public final class RewardConfig {
 
     public static RewardConfig load(JavaPlugin plugin) {
         File rewardsFile = new File(plugin.getDataFolder(), "rewards.yml");
-        if (!rewardsFile.exists()) {
-            plugin.saveResource("rewards.yml", false);
-        }
+        ConfigUpdater.updateResourceConfig(plugin, "rewards.yml");
 
         FileConfiguration mainConfig = plugin.getConfig();
         YamlConfiguration rewardsYaml = YamlConfiguration.loadConfiguration(rewardsFile);

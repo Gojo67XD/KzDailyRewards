@@ -134,9 +134,7 @@ public final class GuildRewardConfig {
 
     public static GuildRewardConfig load(JavaPlugin plugin) {
         File file = new File(plugin.getDataFolder(), "rewards_guilds.yml");
-        if (!file.exists()) {
-            plugin.saveResource("rewards_guilds.yml", false);
-        }
+        ConfigUpdater.updateResourceConfig(plugin, "rewards_guilds.yml");
 
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         boolean enabled = yaml.getBoolean("enabled", true);

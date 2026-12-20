@@ -1,5 +1,6 @@
 package com.kzdailyrewards.rewards;
 
+import com.kzdailyrewards.config.ConfigUpdater;
 import com.kzdailyrewards.config.GuildRewardConfig;
 import com.kzdailyrewards.config.RewardConfig;
 import com.kzdailyrewards.daily.PlayerSessionTracker;
@@ -308,6 +309,7 @@ public final class RewardsManager {
     }
 
     public void reload() {
+        ConfigUpdater.updateMainConfig(plugin);
         plugin.reloadConfig();
         store.reloadNetworkSettings();
         tracker.reloadSettings();
