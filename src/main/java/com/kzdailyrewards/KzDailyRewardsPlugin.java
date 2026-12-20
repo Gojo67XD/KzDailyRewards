@@ -68,7 +68,7 @@ public final class KzDailyRewardsPlugin extends JavaPlugin {
                 this
         );
 
-        if (getServer().getPluginManager().getPlugin("KibbelsReferals") != null) {
+        if (getServer().getPluginManager().getPlugin("KibblesReferals") != null) {
             getServer().getPluginManager().registerEvents(
                     new ReferralMilestoneListener(
                             this,
@@ -79,7 +79,7 @@ public final class KzDailyRewardsPlugin extends JavaPlugin {
                     ),
                     this
             );
-            getLogger().info("KibbelsReferals referral milestone listener registered.");
+            getLogger().info("KibblesReferals referral milestone listener registered.");
         }
 
         DailyCommand dailyCmd = new DailyCommand(this);

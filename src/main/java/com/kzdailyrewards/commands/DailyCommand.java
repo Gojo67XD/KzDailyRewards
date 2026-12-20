@@ -1,6 +1,6 @@
 package com.kzdailyrewards.commands;
 
-import com.kibbelsreferals.KibbelsReferalsPlugin;
+import com.kibblesreferals.KibblesReferalsPlugin;
 import com.kzdailyrewards.KzDailyRewardsPlugin;
 import com.kzdailyrewards.config.GuildMultiplierSettings;
 import com.kzdailyrewards.config.GuildRewardConfig;
@@ -234,8 +234,8 @@ public final class DailyCommand implements TabExecutor {
             sender.sendMessage("");
             int refTotal = 0;
             if (uuid != null) {
-                Plugin refPlugin = plugin.getServer().getPluginManager().getPlugin("KibbelsReferals");
-                if (refPlugin instanceof KibbelsReferalsPlugin kibbels && refPlugin.isEnabled()) {
+                Plugin refPlugin = plugin.getServer().getPluginManager().getPlugin("KibblesReferals");
+                if (refPlugin instanceof KibblesReferalsPlugin kibbels && refPlugin.isEnabled()) {
                     refTotal = Math.max(0, kibbels.getTotalReferrals(uuid));
                 }
             }
@@ -349,9 +349,9 @@ public final class DailyCommand implements TabExecutor {
                 plugin.getStore().reloadPlayer(targetUuid);
             }
 
-            Plugin referralsPlugin = plugin.getServer().getPluginManager().getPlugin("KibbelsReferals");
+            Plugin referralsPlugin = plugin.getServer().getPluginManager().getPlugin("KibblesReferals");
             int referrals = -1;
-            if (referralsPlugin instanceof KibbelsReferalsPlugin kibbels && referralsPlugin.isEnabled()) {
+            if (referralsPlugin instanceof KibblesReferalsPlugin kibbels && referralsPlugin.isEnabled()) {
                 if (targetUuid == null) {
                     var refData = kibbels.repository().findOrLoadByName(queryName);
                     if (refData != null) {
@@ -383,16 +383,16 @@ public final class DailyCommand implements TabExecutor {
             if (referrals < 0) {
                 Plugin placeholderPlugin = plugin.getServer().getPluginManager().getPlugin("PlaceholderAPI");
                 if (placeholderPlugin == null || !placeholderPlugin.isEnabled()) {
-                    sendOnSenderThread(sender, () -> sender.sendMessage("§cKibbelsReferals is unavailable."));
+                    sendOnSenderThread(sender, () -> sender.sendMessage("§cKibblesReferals is unavailable."));
                     return;
                 }
                 org.bukkit.OfflinePlayer offlineTarget = plugin.getServer().getOfflinePlayer(finalUuid);
                 try {
                     Class<?> papi = Class.forName("me.clip.placeholderapi.PlaceholderAPI");
                     var method = papi.getMethod("setPlaceholders", org.bukkit.OfflinePlayer.class, String.class);
-                    String result = (String) method.invoke(null, offlineTarget, "%kibbelsreferals_referrals%");
-                    if (result == null || result.isBlank() || result.equalsIgnoreCase("%kibbelsreferals_referrals%")) {
-                        sendOnSenderThread(sender, () -> sender.sendMessage("§cKibbelsReferals referral placeholder is unavailable."));
+                    String result = (String) method.invoke(null, offlineTarget, "%kibblesreferals_referrals%");
+                    if (result == null || result.isBlank() || result.equalsIgnoreCase("%kibblesreferals_referrals%")) {
+                        sendOnSenderThread(sender, () -> sender.sendMessage("§cKibblesReferals referral placeholder is unavailable."));
                         return;
                     }
                     referrals = Integer.parseInt(result.trim());

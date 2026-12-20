@@ -9,7 +9,7 @@ description: Combined active daily playtime tracker, multi-day login streak rewa
 softdepend:
   - PlaceholderAPI
   - Vault
-  - KibbelsReferals
+  - KibblesReferals
   - LuckPerms
   - BMCGuilds
 

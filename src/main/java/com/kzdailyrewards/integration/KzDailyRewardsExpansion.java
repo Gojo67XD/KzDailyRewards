@@ -180,8 +180,8 @@ public final class KzDailyRewardsExpansion extends PlaceholderExpansion {
     }
 
     private int fetchReferralCount(UUID uuid) {
-        var refPlugin = plugin.getServer().getPluginManager().getPlugin("KibbelsReferals");
-        if (refPlugin instanceof com.kibbelsreferals.KibbelsReferalsPlugin kibbels && refPlugin.isEnabled()) {
+        var refPlugin = plugin.getServer().getPluginManager().getPlugin("KibblesReferals");
+        if (refPlugin instanceof com.kibblesreferals.KibblesReferalsPlugin kibbels && refPlugin.isEnabled()) {
             return Math.max(0, kibbels.getTotalReferrals(uuid));
         }
         return 0;

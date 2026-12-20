@@ -7,7 +7,7 @@
 #   {day}                 - Streak milestone day number
 #   {referrals}           - Referral milestone progress within the current cycle
 #   {referral_cycle}      - Referral milestone progress within the current cycle
-#   {referral_total}      - Lifetime total qualified referrals from KibbelsReferals
+#   {referral_total}      - Lifetime total qualified referrals from KibblesReferals
 #   {reward}              - Reward display name
 #   {multiplier}          - Effective guild multiplier (e.g. 1.50)
 #   {multiplier_percent}  - Effective guild multiplier percentage (e.g. 150%)

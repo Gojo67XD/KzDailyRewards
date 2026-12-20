@@ -34,7 +34,7 @@ repositories {
     }
 }
 
-def kibbelsReferalsDir = findProperty('kibbelsReferalsDir') ?: '../KibbelsReferals/build/libs'
+def kibblesReferalsDir = findProperty('kibblesReferalsDir') ?: (file('../KibblesReferals/build/libs').exists() ? '../KibblesReferals/build/libs' : '../KibbelsReferals/build/libs')
 def bmcGuildsJar = findProperty('bmcguildsJar') ?: '../guild plugin/BMCGuilds-2.4.8.jar'
 
 dependencies {
@@ -54,9 +54,9 @@ dependencies {
     compileOnly 'com.clickhouse:clickhouse-jdbc:0.11.3'
     compileOnly 'org.mongodb:mongodb-driver-sync:5.17.0'
 
-    // Soft-dependency compile APIs (override with -PkibbelsReferalsDir=... -PbmcguildsJar=... or place in libs/):
+    // Soft-dependency compile APIs (override with -PkibblesReferalsDir=... -PbmcguildsJar=... or place in libs/):
     compileOnly fileTree('libs') { include '*.jar' }
-    compileOnly fileTree(kibbelsReferalsDir) { include '*.jar' }
+    compileOnly fileTree(kibblesReferalsDir) { include '*.jar' }
     compileOnly files(bmcGuildsJar)
 
     testImplementation files(bmcGuildsJar)

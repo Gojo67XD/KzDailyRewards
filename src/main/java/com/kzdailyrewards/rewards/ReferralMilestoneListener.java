@@ -1,6 +1,6 @@
 package com.kzdailyrewards.rewards;
 
-import com.kibbelsreferals.event.ReferralSuccessEvent;
+import com.kibblesreferals.event.ReferralSuccessEvent;
 import com.kzdailyrewards.config.RewardConfig;
 import com.kzdailyrewards.integration.DiscordWebhookClient;
 import com.kzdailyrewards.model.PlayerRecord;

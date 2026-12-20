@@ -103,7 +103,7 @@ Registered under `%kzdailyrewards_*%`, `%kzdaily_*%`, and `%kzrewards_*%`:
 
 ## Building
 
-Requires Java 25 and sibling `../KibbelsReferals/build/libs/*.jar` + `../guild plugin/BMCGuilds-2.4.8.jar`:
+Requires Java 25 and sibling `../KibblesReferals/build/libs/*.jar` + `../guild plugin/BMCGuilds-2.4.8.jar`:
 
 ```powershell
 .\gradlew.bat clean build --no-daemon
